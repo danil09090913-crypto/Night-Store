@@ -92,20 +92,19 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .grid.list-view{grid-template-columns:1fr!important}
 .grid-1{grid-template-columns:1fr}
-.card{position:relative;background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);overflow:hidden;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;will-change:auto}
-.card:hover{border-color:rgba(59,130,246,.4);box-shadow:0 16px 40px rgba(0,0,0,.4)}
-.product.is-hit{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;border:1px solid transparent}
-.card-body{padding:12px 14px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);overflow:hidden}
+.card-body{padding:12px 14px;display:flex;flex-direction:column;flex:1}
 .card-brand{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--a2);font-weight:800;margin-bottom:3px}
-.card-title{font-size:14px;font-weight:700;line-height:1.3;margin:0 0 6px;min-height:36px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-title{font-size:14px;font-weight:700;line-height:1.3;margin:0 0 6px;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .grid.list-view .card-title{min-height:auto}
 .card-meta{font-size:11.5px;color:var(--muted);margin-bottom:6px;line-height:1.35}
-.card-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.card-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;margin-bottom:10px}
+.badges{min-height:24px}
 .price{font-size:20px;font-weight:900;color:#fff}.old{font-size:13px;color:#7888a5;text-decoration:line-through}
 .card-actions{display:flex;gap:6px}.card-actions .btn{flex:1;padding:8px 6px;font-size:12px;min-height:34px;border-radius:10px}
 .card-img{padding:10px 10px 0}
-.card-img img,.card-img div{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
-.card-img div{display:grid;place-items:center;background:var(--grad);font-size:32px;font-weight:900;color:#fff}
+.card-img img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+.card-img[data-ph]{cursor:pointer}
 .grid.list-view .card-img{max-width:150px}
 
 .ic-fav,.ic-cmp{display:grid;place-items:center;background:rgba(11,15,25,.65);border:1px solid var(--stroke);color:#94a3b8;cursor:pointer;font-size:14px;transition:color .2s,transform .2s;border-radius:8px;width:30px;height:30px}
@@ -164,9 +163,6 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .bottom-nav a.active span{filter:drop-shadow(0 0 8px rgba(59,130,246,.9))}
 .bottom-nav a.active::after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:18px;height:3px;border-radius:3px;background:var(--grad)}
 .nav-badge{position:absolute;top:0;right:calc(50% - 22px)}
-.fabs{position:fixed;right:12px;bottom:96px;display:flex;flex-direction:column;gap:10px;z-index:65}
-.fab{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .2s;cursor:pointer}
-.fab:hover{transform:scale(1.08)}.fab-wa{background:#25D366}.fab-tg{background:#229ED9}
 .to-top{position:fixed;left:12px;bottom:150px;width:42px;height:42px;border-radius:50%;z-index:65;background:var(--card);border:1px solid var(--stroke);color:var(--txt);font-size:18px;cursor:pointer;backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s}
 .to-top.show{opacity:1;pointer-events:auto}
 
@@ -237,7 +233,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .footer-grid a,.footer-grid span{display:block;font-size:13px;color:var(--muted);margin-bottom:7px;cursor:pointer}.footer-grid a:hover{color:var(--a2)}
 .footer-bottom{margin-top:20px;padding-top:14px;border-top:1px solid var(--stroke);font-size:12px;color:#7888a5;text-align:center}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}.cat-grid{grid-template-columns:repeat(3,1fr)}.status{display:flex}.toolbar{grid-template-columns:2fr 1fr 1fr 1fr 1fr auto}.toolbar #search{grid-column:auto}#viewToggle{grid-column:auto}.quiz-banner,.guarantee-mini,.bundle-box{flex-direction:row;align-items:center;justify-content:space-between}.verify-grid{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:repeat(4,1fr)}.cards-3{grid-template-columns:repeat(3,1fr)}.guarantee-steps{flex-direction:row}.gstep{flex:1}}
-@media(min-width:860px){body{padding-bottom:0}.bottom-nav{display:none}.fabs{bottom:20px}.to-top{bottom:20px}.grid{grid-template-columns:repeat(4,1fr)}.cat-grid{grid-template-columns:repeat(5,1fr)}.cart-layout{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}.summary-card{position:sticky;top:80px;margin-top:0}.cart-bar{display:none!important}.modal-backdrop{align-items:center}.sheet{border-radius:24px;border-bottom:1px solid var(--stroke);max-height:86vh}.verify-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:860px){body{padding-bottom:0}.bottom-nav{display:none}.to-top{bottom:20px}.grid{grid-template-columns:repeat(4,1fr)}.cat-grid{grid-template-columns:repeat(5,1fr)}.cart-layout{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}.summary-card{position:sticky;top:80px;margin-top:0}.cart-bar{display:none!important}.modal-backdrop{align-items:center}.sheet{border-radius:24px;border-bottom:1px solid var(--stroke);max-height:86vh}.verify-grid{grid-template-columns:repeat(4,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ch-switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--stroke);margin-bottom:12px}
 .ch-switch button{position:relative;z-index:1;background:none;border:none;color:var(--muted);font-weight:800;font-size:14px;min-height:44px;border-radius:12px}
@@ -291,7 +287,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
   </section>
   <div class="container"><div class="quiz-banner"><div><h2 class="h3">Не знаешь, что выбрать?</h2><p class="muted">Ответь на 3 вопроса — подберём то, что нужно.</p></div><button class="btn btn-primary" id="quizStart">Подбери мне</button></div></div>
   <section class="container section"><div class="section-head"><h2>Хиты</h2><div class="head-actions"><button class="btn btn-ghost btn-sm" id="randomHit">Удиви меня</button><a class="btn btn-ghost btn-sm" href="#catalog">Все →</a></div></div><div class="hits-row" id="hitsGrid"></div></section>
-  <section class="container section"><div class="section-head"><h2>Новинки</h2><a class="btn btn-ghost btn-sm" href="#catalog">Все →</a></div><div class="grid" id="newGrid"></div></section>
+  <section class="container section"><div class="section-head"><h2>Новинки</h2><a class="btn btn-ghost btn-sm" href="#catalog">Все →</a></div><div class="hits-row" id="newGrid"></div></section>
   <section class="container section"><div class="section-head"><h2>Категории</h2></div><div class="cat-grid" id="catPreview"></div></section>
   <section class="container section"><div class="section-head"><h2>Полезное</h2></div><div class="cards-3"><a class="info-card link-card" href="#verify"><h3>Проверка оригинала</h3><p class="muted">Как отличить подделку: QR, защитные элементы, упаковка.</p></a><a class="info-card link-card" href="#blog"><h3>Блог</h3><p class="muted">5 статей о выборе и уходе за устройствами.</p></a><a class="info-card link-card" href="#guarantee"><h3>Гарантия и доставка</h3><p class="muted">Условия, сроки и FAQ.</p></a></div></section>
   <section class="container section"><div class="guarantee-mini"><div><h2 class="h3">Гарантия на всё</h2><p class="muted">Не пришёл, не тот товар, брак — замена или возврат на выбор. Обращение в течение 6 часов.</p></div><a class="btn btn-primary" href="#guarantee">Гарантия</a></div></section>
@@ -532,7 +528,6 @@ D('Waka','Waka Titan 18000',14900,18000,['Арбуз','Черника','Вино
 D('Waka','Waka Smash Max 30000',15200,30000,['Двойное яблоко','Манго','Персик','Лимон лайм'],['new']);
 D('Waka','Waka Ultra 40000',19400,40000,['Вишня кола','Голубая малина','Клубника лёд','Тройная ягода'],['new','hit']);
 D('Elf Bar','Elf Bar Raya D3 25000',17600,25000,['Вишня','Арбуз','Виноград','Персик манго'],['new','hit']);
-D('Elf Bar','Elf Bar Pulse 20000',16000,20000,['Голубая малина лёд','Клубника киви','Арбуз','Мята Майами'],['new']);
 D('Elf Bar','Elf Bar FS 20000',16300,20000,['Черника лёд','Персик ягоды','Вишнёвый лимонад','Клубника банан'],['new']);
 D('Elf Bar','Elf Bar GH 30000',18800,30000,['Малина черника','Кислое яблоко','Вишня кола','Виноград'],['new']);
 D('Elf Bar','Elf Bar Ultra 30000',19100,30000,['Клубника лёд','Арбуз','Киви маракуйя гуава','Мята'],['new']);
@@ -549,7 +544,6 @@ D('ELFX','ELFX 20000',14000,20000,['Голубика','Дыня','Лёд'],['hit
 D('Geek Bar','Geek Bar Pulse 15000',13500,15000,['Арбуз','Кола','Мята']);
 D('Geek Bar','Geek Bar Pulse X 25000',17000,25000,['Клубника','Манго','Лёд'],['new']);
 D('Vozol','Vozol Gear 10000',11500,10000,['Персик','Черника','Мята']);
-D('Vozol','Vozol Star 12000',12500,12000,['Арбуз','Виноград','Лёд']);
 D('Vozol','Vozol Neon 20000',15000,20000,['Манго','Кола']);
 D('Maskking','Maskking High GT 4500',8500,4500,['Клубника','Мята']);
 D('Maskking','Maskking Aroma 5000',9000,5000,['Дыня','Лимон']);
@@ -559,7 +553,6 @@ D('Chill','Chill Bar 10000',11000,10000,['Манго','Мята']);
 D('Brusko','Brusko Bar 8000',10500,8000,['Виноград','Лёд']);
 D('Ozean','Ozean 10000',11500,10000,['Персик','Киви','Мята']);
 D('RandM','RandM Tornado 9000',12000,9000,['Арбуз','Кола','Мята']);
-D('RandM','RandM Tornado 15000',14500,15000,['Клубника','Манго']);
 D('Air Bar','Air Bar AB10000',11000,10000,['Голубика','Лёд']);
 D('Puff Bar','Puff Bar 5000',8500,5000,['Клубника','Мята']);
 D('Elf Bar','Elf Bar BC 18000',11900,18000,['Клубника лёд','Арбуз','Виноград','Персик манго','Мята'],['new']);
@@ -633,7 +626,6 @@ ploomIds.push(DEV('ploom','Ploom','Ploom S 2.0',8500,['Чёрный','Красн
 ploomIds.push(DEV('ploom','Ploom','Ploom Tech+',9000,['Чёрный','Белый'],DEV_UNIT));
 ploomIds.push(DEV('ploom','Ploom','Ploom S',8000,['Чёрный','Серый'],DEV_UNIT));
 ploomIds.push(DEV('ploom','Ploom','Ploom X Neo',10500,['Чёрный','Синий','Белый'],DEV_UNIT));
-ploomIds.push(DEV('ploom','Ploom','Ploom Tech',8500,['Чёрный','Белый'],DEV_UNIT));
 ploomIds.push(DEV('ploom','Ploom','Ploom AURA',13200,['Чёрный','Белый','Синий','Бежевый','Серебристый','Розовый'],DEV_UNIT));
 ploomIds.push(DEV('ploom','Ploom','Ploom Cube',9800,['Чёрный','Серебристый','Синий','Белый','Красный'],DEV_UNIT));
 ploomIds.push(DEV('ploom','Ploom','Ploom X Advanced Satin Silver',12700,['Серебристый'],DEV_UNIT));
@@ -837,7 +829,7 @@ function removeItem(id, variant){
 
 function buildShell(){
   document.getElementById('site-header').innerHTML = `<header class="site-header"><div class="container header-row"><a class="logo" href="#home"><svg viewBox="0 0 100 100" width="30" height="30"><defs><radialGradient id="lg" cx="35%" cy="30%"><stop offset="0%" stop-color="#dbeafe"/><stop offset="100%" stop-color="#3B82F6"/></radialGradient></defs><circle cx="50" cy="50" r="34" fill="url(#lg)"/><circle cx="66" cy="40" r="30" fill="#0B0F19"/></svg><span>Night Store</span></a><div class="header-right"><button class="icon-btn" id="cityBtn" style="width:auto;padding:0 8px;font-size:12px" aria-label="Выбрать город">📍 <span id="cityName">Алматы</span></button><span class="status"><span class="status-dot"></span><span id="statusText">…</span></span><a class="icon-btn cart-bump" href="#cart" aria-label="Корзина"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4h11L21 7H6"/></svg><span class="cart-badge" data-cart-count>0</span></a></div></div><div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Доставка 20–50 мин</span><span>•</span><span>Оригинал</span><span>•</span><span>Гарантия</span><span>•</span><span>Весь Казахстан</span><span>•</span><span>Доставка 20–50 мин</span><span>•</span><span>Оригинал</span><span>•</span><span>Гарантия</span><span>•</span><span>Весь Казахстан</span><span>•</span></div></div></header>`;
-  document.getElementById('site-nav').innerHTML = `<nav class="bottom-nav"><a href="#home" data-nav="home"><span>⌂</span><b>Главная</b></a><a href="#catalog" data-nav="catalog"><span>▤</span><b>Каталог</b></a><a href="#bundles" data-nav="bundles"><span>🎁</span><b>Наборы</b></a><a href="#cart" data-nav="cart"><span>🛒</span><b>Корзина</b><i class="cart-badge nav-badge" data-cart-count>0</i></a><a href="${CONFIG.WA_URL}" target="_blank" rel="noopener" data-nav="wa"><span>✆</span><b>WhatsApp</b></a></nav><div class="fabs"><a class="fab fab-wa" href="${CONFIG.WA_URL}" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a class="fab fab-tg" href="#" data-tg aria-label="Telegram">✈</a></div><button id="toTop" class="to-top" aria-label="Наверх">↑</button>`;
+  document.getElementById('site-nav').innerHTML = `<nav class="bottom-nav"><a href="#home" data-nav="home"><span>⌂</span><b>Главная</b></a><a href="#catalog" data-nav="catalog"><span>▤</span><b>Каталог</b></a><a href="#bundles" data-nav="bundles"><span>🎁</span><b>Наборы</b></a><a href="#cart" data-nav="cart"><span>🛒</span><b>Корзина</b><i class="cart-badge nav-badge" data-cart-count>0</i></a><a href="${CONFIG.WA_URL}" target="_blank" rel="noopener" data-nav="wa"><span>✆</span><b>WhatsApp</b></a></nav><button id="toTop" class="to-top" aria-label="Наверх">↑</button>`;
   document.getElementById('site-footer').innerHTML = `<footer class="site-footer"><div class="container footer-grid"><div><div class="logo"><svg viewBox="0 0 100 100" width="26" height="26"><circle cx="50" cy="50" r="34" fill="#3B82F6"/><circle cx="66" cy="40" r="30" fill="#0B0F19"/></svg><span>Night Store</span></div><p class="muted small">Ночной магазин вейпов, одноразок, снюса и систем нагревания табака. Доставка 20–50 минут по всему Казахстану.</p></div><div><h4>Магазин</h4><a href="#catalog">Каталог</a><a href="#bundles">Наборы</a><a href="#cart">Корзина</a><a href="#guarantee">Гарантия и доставка</a><a href="#contacts">Контакты</a></div><div><h4>Полезное</h4><a href="#verify">Проверка оригинала</a><a href="#blog">Блог</a><a href="${CONFIG.TG_CHANNEL}" target="_blank" rel="noopener">Telegram-канал</a><a href="${CONFIG.TG_REVIEWS}" target="_blank" rel="noopener">Отзывы</a></div><div><h4>Связь</h4><a href="${CONFIG.WA_URL}" target="_blank" rel="noopener">WhatsApp</a><a href="#" data-tg>Telegram</a><span class="muted small">${CONFIG.GEO} · круглосуточно</span></div></div><div class="container footer-bottom"><p>© Night Store. Товары только для лиц старше 18 лет.</p></div></footer>`;
   
   const cn = document.getElementById('cityName');
@@ -892,7 +884,69 @@ function openModal(contentHtml, initCb){
   return { wrap, close };
 }
 
+const IMB = 'https://i.ibb.co.com/';
+const PH_URL = IMB + 'Qv6xXMvF/IMG-1209.jpg';
 const PHOTOS = {
+  'Glo Hyper Air': 'https://i.ibb.co.com/zhPtMngf/IMG-1158.jpg',
+  'Glo AIR': 'https://i.ibb.co.com/RdRcx1H/IMG-1159.jpg',
+  'Glo Nano': 'https://i.ibb.co.com/9HWnsDCC/IMG-1160.jpg',
+  'Glo pro': 'https://i.ibb.co.com/5WXrwLpy/IMG-1193.webp',
+  'Glo Slim': 'https://i.ibb.co.com/9H3MByp4/IMG-1162.jpg',
+  'Glo Series 2 Mini': 'https://i.ibb.co.com/7dTj9ZF1/IMG-1163.jpg',
+  'Glo Series 2': 'https://i.ibb.co.com/KjTr3SMB/IMG-1164.jpg',
+  'Glo Pro S': 'https://i.ibb.co.com/ksStRK3P/IMG-1166.webp',
+  'Glo Pro Slim': 'https://i.ibb.co.com/gZy9KPk2/IMG-1194.webp',
+  'Glo Series 2 Mini Limited': 'https://i.ibb.co.com/KcfkbPx3/IMG-1168.jpg',
+  'Glo Hyper X2': 'https://i.ibb.co.com/1tHbHsKs/IMG-1169.jpg',
+  'Glo Hyper X2 Slim': 'https://i.ibb.co.com/9mD8Wwc7/IMG-1170.png',
+  'Glo Apex': 'https://i.ibb.co.com/FLc8wBy9/IMG-1172.webp',
+  'Glo Hyper Plus Uniq': 'https://i.ibb.co.com/C3v4qmdz/IMG-1174.jpg',
+  'Glo Hilo': 'https://i.ibb.co.com/mMshSm3/IMG-1175.jpg',
+  'Glo Hyper Pro Midnight': 'https://i.ibb.co.com/TqPQCMqY/IMG-1176.webp',
+  'Glo apex plus': 'https://i.ibb.co.com/KjBzydWG/IMG-1191.webp',
+  'IQOS ILUMA i PRIME': 'https://i.ibb.co.com/DHfPfkKt/IMG-1210.webp',
+  'IQOS 2.4': 'https://i.ibb.co.com/hRjRJNhB/IMG-1211.webp',
+  'IQOS ILUMA i ONE': 'https://i.ibb.co.com/TMMJfmzD/IMG-1212.webp',
+  'IQOS ILUMA PRIME': 'https://i.ibb.co.com/N6JkS7nS/IMG-1215.webp',
+  'IQOS ILUMA ONE': 'https://i.ibb.co.com/svX2wR0T/IMG-1214.webp',
+  'IQOS ILUMA': 'https://i.ibb.co.com/zWb7gfBZ/IMG-1213.webp',
+  'IQOS 3 DUO': 'https://i.ibb.co.com/hJ8c71kj/IMG-1216.webp',
+  'IQOS 3': 'https://i.ibb.co.com/B2TkYnNQ/IMG-1219.webp',
+  'IQOS ILUMA i': 'https://i.ibb.co.com/vC9TPYkr/IMG-1218.webp',
+  'IQOS 2.4 Plus': 'https://i.ibb.co.com/QFx48cfk/IMG-1217.webp',
+  'IQOS 3 Multi': 'https://i.ibb.co.com/cXNTwnnM/IMG-1222.webp',
+  'IQOS Originals Duo': 'https://i.ibb.co.com/jZQDFzSG/IMG-1221.webp',
+  'IQOS ILUMA ONE Stardread': 'https://i.ibb.co.com/bMqXq1Lr/IMG-1220.webp',
+  'IQOS 3 DUO Exclusive Copper': 'https://i.ibb.co.com/hRjRJNhB/IMG-1211.webp',
+  'IQOS ILUMA Prime WE Edition': 'https://i.ibb.co.com/fz4tdb60/IMG-1225.webp',
+  'IQOS 2.4 Plus Protect': 'https://i.ibb.co.com/DDKzQf91/IMG-1224.png',
+  'Ploom X Model S': 'https://i.ibb.co.com/Q7yX0fQZ/IMG-1195.webp',
+  'Ploom X': 'https://i.ibb.co.com/NdVFvZvV/IMG-1198.jpg',
+  'Ploom X Advanced': 'https://i.ibb.co.com/7x4Gsb44/IMG-1204.png',
+  'Ploom S 2.0': 'https://i.ibb.co.com/rGzvd2Wm/IMG-1197.jpg',
+  'Ploom S': 'https://i.ibb.co.com/9HpMxTCz/IMG-1199.jpg',
+  'Ploom Tech+': 'https://i.ibb.co.com/0pKYdvhT/IMG-1202.webp',
+  'Ploom AURA': 'https://i.ibb.co.com/mCDrD0Yy/IMG-1207.jpg',
+  'Ploom X Neo': 'https://i.ibb.co.com/spTQtPpc/IMG-1205.webp',
+  'Ploom Cube': 'https://i.ibb.co.com/1fNv9LMn/IMG-1196.webp',
+  'Ploom X Advanced Satin Silver': 'https://i.ibb.co.com/0VrmM1vt/IMG-1206.jpg',
+  'Ploom X Advanced Navy Blue': 'https://i.ibb.co.com/pv3kx5GT/IMG-1203.webp',
+  'Ploom AURA Limited Bronze': 'https://i.ibb.co.com/mCDrD0Yy/IMG-1207.jpg',
+  'Delta Snus': 'https://i.ibb.co.com/n8BtLLHb/IMG-1132.jpg',
+  'Siberia Snus': 'https://i.ibb.co.com/KpW3jqGp/IMG-1134.jpg',
+  'Стиль Snus': 'https://i.ibb.co.com/4RjyL8M3/IMG-1136.jpg',
+  'KASTA Snus 125mg': 'https://i.ibb.co.com/ksH2466g/IMG-1138.jpg',
+  'Iceberg Snus': 'https://i.ibb.co.com/35GhLWb7/IMG-1139.jpg',
+  'Siberia Red Line': 'https://i.ibb.co.com/XrKFnqfL/IMG-1140.jpg',
+  'Zyn Nicotine Pouches': 'https://i.ibb.co.com/1fbN147Y/IMG-1142.jpg',
+  'Velo Nicotine Pouches': 'https://i.ibb.co.com/vxVpkScj/IMG-1144.jpg',
+  'Odens Snus': 'https://i.ibb.co.com/5WZ6TNFZ/IMG-1146.jpg',
+  'Killa Nicotine Pouches': 'https://i.ibb.co.com/BHjCsLP8/IMG-1148.jpg',
+  'Lyft Nicotine Pouches': 'https://i.ibb.co.com/j95jk57R/IMG-1150.jpg',
+  'Чистящие палочки (100 шт)': 'https://i.ibb.co.com/GDVqtgM/IMG-1126.webp',
+  'Кабель Type-C 1 м': 'https://i.ibb.co.com/Fbxh5gGv/IMG-1127.jpg',
+  'Чехол для Glo': 'https://i.ibb.co.com/x86x3fds/IMG-1128.jpg',
+  'Чехол для IQOS': 'https://i.ibb.co.com/xqJZKY4D/IMG-1129.jpg',
   'Waka Mirror 4500': 'https://i.ibb.co.com/4gttJ8bp/IMG-0840.jpg',
   'Waka Mini 3000': 'https://i.ibb.co.com/zhkmpXYk/IMG-0842.jpg',
   'Waka Smash 6000': 'https://i.ibb.co.com/s9sLc9XN/IMG-0844.jpg',
@@ -911,12 +965,59 @@ const PHOTOS = {
   'Waka E.T 35000': 'https://i.ibb.co.com/f38Ps1V/IMG-0869.jpg',
   'Waka Blast 38000': 'https://i.ibb.co.com/27FHXdVJ/IMG-0871.jpg',
   'Waka Ultra 40000': 'https://i.ibb.co.com/WvmNrF24/IMG-0873.jpg',
-  'Waka 60000': 'https://i.ibb.co.com/Nn797WLV/IMG-0876.jpg'
+  'Waka 60000': 'https://i.ibb.co.com/Nn797WLV/IMG-0876.jpg',
+  'RandM Tornado 9000': 'https://i.ibb.co.com/6cn1cTF3/IMG-1025.jpg',
+  'Puffmi Flora 25000': 'https://i.ibb.co.com/ZzynTwjR/IMG-1026.jpg',
+  'Puff Bar 5000': 'https://i.ibb.co.com/gbprfW1j/IMG-1027.jpg',
+  'Ozean 10000': 'https://i.ibb.co.com/4Z1TgyFx/IMG-1028.jpg',
+  'Maskking Aroma 5000': 'https://i.ibb.co.com/mVc7NWq9/IMG-1029.jpg',
+  'Maskking High GT 4500': 'https://i.ibb.co.com/4RbbDZdv/IMG-1030.jpg',
+  'Lost Mary MO20000 Pro': 'https://i.ibb.co.com/xqNY37bX/IMG-1031.jpg',
+  'Lost Mary BM16000': 'https://i.ibb.co.com/Kz0wBnfG/IMG-1032.jpg',
+  'Lost Mary BM6000': 'https://i.ibb.co.com/HLLmFwY2/IMG-1033.jpg',
+  'Lost Mary OS5000': 'https://i.ibb.co.com/N42FRtN/IMG-1034.jpg',
+  'HQD Ultima 8000': 'https://i.ibb.co.com/YFfwL4Jn/IMG-1035.jpg',
+  'HQD King 6000': 'https://i.ibb.co.com/QFtfPPP3/IMG-1036.jpg',
+  'HQD Zero 2000': 'https://i.ibb.co.com/B5FRJK3J/IMG-1037.jpg',
+  'HQD Cuvie Plus 1200': 'https://i.ibb.co.com/Lq8DrGH/IMG-1038.jpg',
+  'Geek Bar Pulse X 25000': 'https://i.ibb.co.com/fz7QtRxy/IMG-1039.jpg',
+  'Geek Bar Pulse 15000': 'https://i.ibb.co.com/S73VRGqB/IMG-1040.jpg',
+  'Fizzy Bar 8000': 'https://i.ibb.co.com/S4h6tdXX/IMG-1041.jpg',
+  'ELFX 20000': 'https://i.ibb.co.com/RpHCWjXR/IMG-1042.jpg',
+  'Chill Bar 10000': 'https://i.ibb.co.com/SDqnQdD8/IMG-1043.jpg',
+  'Brusko Bar 8000': 'https://i.ibb.co.com/Lz1W9R8D/IMG-1044.jpg',
+  'Bang Box 12000': 'https://i.ibb.co.com/4Zssncb0/IMG-1045.jpg',
+  'Air Bar AB10000': 'https://i.ibb.co.com/4ZMrsWnk/IMG-1046.jpg',
+  'Vozol Gear 10000': 'https://i.ibb.co.com/KzB6Wyfc/IMG-1047.jpg',
+  'Vozol Neon 20000': 'https://i.ibb.co.com/B5K2D9D1/IMG-1048.jpg',
+  'Vozol Gear 25000': 'https://i.ibb.co.com/sv3HC8bw/IMG-1049.jpg',
+  'Vozol Star 40000': 'https://i.ibb.co.com/xKNm8R8v/IMG-1050.jpg',
+  'Elf Bar TE 6000': 'https://i.ibb.co.com/jZMVDtzG/IMG-1052.jpg',
+  'Elf Bar BC 10000': 'https://i.ibb.co.com/sJtggZFx/IMG-1053.jpg',
+  'Elf Bar BC 18000': 'https://i.ibb.co.com/CK9hHLfh/IMG-1054.jpg',
+  'Elf Bar Pulse X 30000': 'https://i.ibb.co.com/fg3TpqP/IMG-1055.jpg',
+  'Elf Bar Ultra 30000': 'https://i.ibb.co.com/WNjZ62y0/IMG-1056.jpg',
+  'Elf Bar BC5000 Ultra': 'https://i.ibb.co.com/zHtMyp42/IMG-1051.jpg',
+  'Elf Bar BC 15000': 'https://i.ibb.co.com/LDz1PrXm/IMG-1102.jpg',
+  'Elf Bar FS 18000': 'https://i.ibb.co.com/rKC7WLjc/IMG-1103.jpg',
+  'Elf Bar GH 23000': 'https://i.ibb.co.com/hxfvPPdP/IMG-1104.jpg',
+  'Elf Bar FS 20000': 'https://i.ibb.co.com/Z66Mmy7V/IMG-1106.jpg',
+  'Elf Bar Planet 25000': 'https://i.ibb.co.com/8W0LM2p/IMG-1107.jpg',
+  'Elf Bar Raya D3 25000': 'https://i.ibb.co.com/xtB973sC/IMG-1108.jpg',
+  'Elf Bar GH 30000': 'https://i.ibb.co.com/Tx8XxWyW/IMG-1109.jpg'
 };
+const CAT_PHOTO = { sticks: IMB + 'FbPDgwj8/IMG-1155.jpg', coil: IMB + 'Cs7nLTjH/IMG-1152.jpg' };
+const LIQ_PHOTO = { '30': IMB + 'ZRdMprTy/IMG-1187.jpg', '60': IMB + 'tpP5F3Yk/IMG-1188.jpg', '100': IMB + 'PZfJc2n9/IMG-1189.jpg' };
+function photoFor(p){
+  if (PHOTOS[p.name]) return PHOTOS[p.name];
+  if (CAT_PHOTO[p.cat]) return CAT_PHOTO[p.cat];
+  if (p.cat === 'liquid'){ const m = p.name.match(/(\d+)\s*(мл|ml)/i); if (m && LIQ_PHOTO[m[1]]) return LIQ_PHOTO[m[1]]; }
+  return '';
+}
 function productImg(p){
-  const url = PHOTOS[p.name];
-  if (url) return '<div class="card-img"><img src="' + url + '" alt="" loading="lazy"></div>';
-  return '<div class="card-img"><div>' + esc((p.brand || '?')[0]) + '</div></div>';
+  const url = photoFor(p);
+  if (url) return '<div class="card-img"><img src="' + url + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=PH_URL"></div>';
+  return '<div class="card-img" data-ph="1"><img src="' + PH_URL + '" alt="Фото уточняйте у менеджера" loading="lazy"></div>';
 }
 
 function productCardHTML(p, listMode){
@@ -927,7 +1028,7 @@ function productCardHTML(p, listMode){
   const fav = (store.get('ns_fav', [])).indexOf(p.id) >= 0;
   const cmp = (store.get('ns_cmp', [])).indexOf(p.id) >= 0;
   const prices = p.old ? '<span class="old">' + money(p.old) + '</span><b class="price">' + money(p.price) + '</b>' : '<b class="price">' + money(p.price) + '</b>';
-  return '<article class="card product' + (hit ? ' is-hit' : '') + (listMode ? ' list-mode' : '') + '" data-id="' + p.id + '" tabindex="0">' +
+  return '<article class="card product' + (listMode ? ' list-mode' : '') + '" data-id="' + p.id + '" tabindex="0">' +
     productImg(p) +
     '<div class="card-body"><div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;"><div style="flex:1;min-width:0;"><div class="card-brand">' + esc(p.brand) + '</div><h3 class="card-title">' + esc(p.name) + '</h3></div><div style="display:flex; gap:6px;"><button class="ic-fav' + (fav ? ' on' : '') + '" data-fav="' + p.id + '" title="Избранное" aria-label="Избранное">♥</button><button class="ic-cmp' + (cmp ? ' on' : '') + '" data-cmp="' + p.id + '" title="Сравнить" aria-label="Сравнить">⚖</button></div></div>' +
     '<div class="badges">' + (hit ? '<span class="badge badge-hit">Хит</span>' : '') + (isNew ? '<span class="badge badge-new">Новинка</span>' : '') + (low && p.stock ? '<span class="badge badge-low">Мало осталось</span>' : '') + (!p.stock ? '<span class="badge badge-out">Нет в наличии</span>' : '') + '</div>' +
@@ -946,6 +1047,9 @@ function setupGridDelegation(root){
     const card = e.target.closest('.product');
     if (!card) return;
     const id = card.dataset.id;
+
+    const ph = e.target.closest('.card-img[data-ph]');
+    if (ph) { e.stopPropagation(); const pp = NS.findProduct(id); openTg('Здравствуйте! Пришлите, пожалуйста, актуальное фото: ' + (pp ? pp.name : '')); return; }
 
     if (btn) {
       if (btn.dataset.add) { e.stopPropagation(); quickAdd(btn.dataset.add); return; }
@@ -1983,9 +2087,6 @@ function route(){
     const isActive = nav === name || (name === 'category' && nav === 'catalog');
     a.classList.toggle('active', isActive);
   });
-
-  const fabs = document.querySelector('.fabs');
-  if (fabs) fabs.style.display = (name === 'cart') ? 'none' : 'flex';
 
   if (name === 'home'){
     initHome();
