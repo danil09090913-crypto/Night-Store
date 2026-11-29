@@ -101,8 +101,12 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .grid.list-view .card-title{min-height:auto}
 .card-meta{font-size:11.5px;color:var(--muted);margin-bottom:6px;line-height:1.35}
 .card-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.price{font-size:16px;font-weight:900;color:#fff}.old{font-size:12px;color:#7888a5;text-decoration:line-through}
+.price{font-size:20px;font-weight:900;color:#fff}.old{font-size:13px;color:#7888a5;text-decoration:line-through}
 .card-actions{display:flex;gap:6px}.card-actions .btn{flex:1;padding:8px 6px;font-size:12px;min-height:34px;border-radius:10px}
+.card-img{padding:10px 10px 0}
+.card-img img,.card-img div{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px}
+.card-img div{display:grid;place-items:center;background:var(--grad);font-size:32px;font-weight:900;color:#fff}
+.grid.list-view .card-img{max-width:150px}
 
 .ic-fav,.ic-cmp{display:grid;place-items:center;background:rgba(11,15,25,.65);border:1px solid var(--stroke);color:#94a3b8;cursor:pointer;font-size:14px;transition:color .2s,transform .2s;border-radius:8px;width:30px;height:30px}
 .ic-fav.on{color:#f43f5e;border-color:rgba(244,63,94,.5)}
@@ -111,7 +115,9 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .badge{font-size:10px;font-weight:800;padding:4px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em;display:inline-block;margin-right:4px;margin-bottom:6px}
 .badge-hit{background:rgba(59,130,246,.2);color:#93c5fd;border:1px solid rgba(59,130,246,.3)}
 .badge-new{background:rgba(6,182,212,.2);color:#67e8f9;border:1px solid rgba(6,182,212,.3)}
-.badge-out{background:rgba(239,68,68,.2);color:#fca5a5;border:1px solid rgba(239,68,68,.3)}
+.badge-new::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#67e8f9;margin-right:5px;vertical-align:middle}
+.badge-out{background:rgba(148,163,184,.2);color:#cbd5e1;border:1px solid rgba(148,163,184,.3)}
+.badge-low{background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
 
 .cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .cat-card{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--stroke);backdrop-filter:blur(10px);transition:transform .2s,border-color .2s;cursor:pointer}
@@ -144,8 +150,9 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .form{display:flex;flex-direction:column;gap:10px}.field{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
 .empty{text-align:center;padding:40px 16px;border:1px dashed var(--stroke);border-radius:var(--r-lg);background:var(--card)}
 .empty p{margin:0 0 14px;color:var(--muted)}
+.empty .btn{margin:0 auto}
 #page-cart{padding-bottom:70px}
-.ns-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 12px}.ns-bar i{display:block;height:100%;background:var(--grad)}
+.ns-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0 4px}.ns-bar i{display:block;height:100%;background:var(--grad);transition:width .3s}
 .ns-tag{display:inline-flex;gap:8px;align-items:center;font-size:12px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:#4ade80;padding:4px 10px;border-radius:99px;margin-bottom:8px}
 .ns-tag button{background:none;border:none;color:inherit;font-weight:900}
 .ns-chk{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;margin:0 0 12px;color:var(--muted)}
@@ -155,6 +162,7 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#8798b5;padding:5px 0;position:relative;cursor:pointer}
 .bottom-nav a span{font-size:17px;line-height:1}.bottom-nav a b{font-weight:700}.bottom-nav a.active{color:#fff}
 .bottom-nav a.active span{filter:drop-shadow(0 0 8px rgba(59,130,246,.9))}
+.bottom-nav a.active::after{content:"";position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:18px;height:3px;border-radius:3px;background:var(--grad)}
 .nav-badge{position:absolute;top:0;right:calc(50% - 22px)}
 .fabs{position:fixed;right:12px;bottom:96px;display:flex;flex-direction:column;gap:10px;z-index:65}
 .fab{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .2s;cursor:pointer}
@@ -236,6 +244,14 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
 .ch-switch button.on{color:#fff}
 .ch-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:linear-gradient(135deg,#25d366,#128c7e);transition:transform .3s}
 .ch-switch[data-ch=tg] .ch-thumb{transform:translateX(100%);background:linear-gradient(135deg,#2AABEE,#229ED9)}
+
+.hits-row{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.hits-row::-webkit-scrollbar{display:none}
+.hits-row>.card{flex:0 0 160px;scroll-snap-align:start}
+@media(min-width:860px){.hits-row>.card{flex:0 0 200px}}
+.reviews-hero{background:linear-gradient(135deg,rgba(34,197,94,.18),rgba(6,182,212,.1));border:1px solid rgba(34,197,94,.3);border-radius:var(--r-lg);padding:20px;box-shadow:0 0 40px rgba(34,197,94,.1)}
+.reviews-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.reviews-stars{color:#FACC15;font-size:16px;letter-spacing:2px}
 </style>
 </head>
 <body>
@@ -263,11 +279,20 @@ select.input{appearance:none;background-image:linear-gradient(45deg,transparent 
     <div class="trust"><div class="trust-item"><span class="dot"></span>100% оригинал</div><div class="trust-item"><span class="dot"></span>Доставка 20–50 мин</div><div class="trust-item"><span class="dot"></span>Гарантия 6 часов</div></div>
     <div class="stats"><div class="stat"><b data-count="0" id="statProducts">0</b><span>товаров</span></div><div class="stat"><b>24/7</b><span>на связи</span></div></div>
   </div></div></section>
+  <section class="container section" style="padding-top:20px">
+    <div class="reviews-hero">
+      <div class="reviews-head">
+        <span class="reviews-stars" aria-hidden="true">★★★★★</span>
+        <h2 class="h3" style="margin:0">Отзывы клиентов</h2>
+      </div>
+      <p class="muted" style="margin:6px 0 14px">Сотни реальных отзывов с видео и фото в нашем Telegram-канале.</p>
+      <a class="btn btn-primary btn-lg btn-block" style="background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 8px 28px rgba(37,211,102,.35)" href="https://t.me/NightStoreReviews" target="_blank" rel="noopener">Читать отзывы в Telegram</a>
+    </div>
+  </section>
   <div class="container"><div class="quiz-banner"><div><h2 class="h3">Не знаешь, что выбрать?</h2><p class="muted">Ответь на 3 вопроса — подберём то, что нужно.</p></div><button class="btn btn-primary" id="quizStart">Подбери мне</button></div></div>
-  <section class="container section"><div class="section-head"><h2>Хиты</h2><div class="head-actions"><button class="btn btn-ghost btn-sm" id="randomHit">Удиви меня</button><a class="btn btn-ghost btn-sm" href="#catalog">Все →</a></div></div><div class="grid" id="hitsGrid"></div></section>
+  <section class="container section"><div class="section-head"><h2>Хиты</h2><div class="head-actions"><button class="btn btn-ghost btn-sm" id="randomHit">Удиви меня</button><a class="btn btn-ghost btn-sm" href="#catalog">Все →</a></div></div><div class="hits-row" id="hitsGrid"></div></section>
   <section class="container section"><div class="section-head"><h2>Новинки</h2><a class="btn btn-ghost btn-sm" href="#catalog">Все →</a></div><div class="grid" id="newGrid"></div></section>
   <section class="container section"><div class="section-head"><h2>Категории</h2></div><div class="cat-grid" id="catPreview"></div></section>
-  <section class="container section"><div class="guarantee-mini" style="margin-top:0;background:linear-gradient(135deg,rgba(34,197,94,.15),rgba(6,182,212,.1));border-color:rgba(34,197,94,.3);"><div><h2 class="h3">Отзывы клиентов</h2><p class="muted">Сотни реальных отзывов с видео и фото от наших клиентов в Telegram.</p></div><a class="btn btn-primary" style="background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 8px 28px rgba(37,211,102,.35);" href="https://t.me/+l7A4eomppJA1Y2Fl" target="_blank" rel="noopener">Читать отзывы</a></div></section>
   <section class="container section"><div class="section-head"><h2>Полезное</h2></div><div class="cards-3"><a class="info-card link-card" href="#verify"><h3>Проверка оригинала</h3><p class="muted">Как отличить подделку: QR, защитные элементы, упаковка.</p></a><a class="info-card link-card" href="#blog"><h3>Блог</h3><p class="muted">5 статей о выборе и уходе за устройствами.</p></a><a class="info-card link-card" href="#guarantee"><h3>Гарантия и доставка</h3><p class="muted">Условия, сроки и FAQ.</p></a></div></section>
   <section class="container section"><div class="guarantee-mini"><div><h2 class="h3">Гарантия на всё</h2><p class="muted">Не пришёл, не тот товар, брак — замена или возврат на выбор. Обращение в течение 6 часов.</p></div><a class="btn btn-primary" href="#guarantee">Гарантия</a></div></section>
   <section class="container section" id="recentSectionHome" hidden><div class="section-head"><h2>Недавно смотрели</h2></div><div class="grid" id="recentGridHome"></div></section>
@@ -680,7 +705,15 @@ addP({cat:'acc',brand:'Night Store',name:'Кабель Type-C 1 м',price:2000,v
  ['ns_fav','ns_cmp','ns_recent'].forEach(k=>store.set(k,store.get(k,[]).filter(ok)));
 })();
 
-const CONFIG = { WA_NUMBER: '77076813498', WA_URL: 'https://wa.me/77076813498', TG_B: 'VmliZU1hbmFnZXJLWg==', TG_CHANNEL: 'https://t.me/+Qx7AZlGzf_ZlZDJh', TG_REVIEWS: 'https://t.me/+l7A4eomppJA1Y2Fl', OPEN: '00:00', CLOSE: '00:00', TZ: 'Asia/Almaty', GEO: 'Весь Казахстан' };
+/* Бейдж «Мало осталось» — только эти позиции. Убирайте из списка, когда товар снова в достатке */
+const LOW_STOCK = [
+  'HQD Cuvie Plus 1200', 'HQD King 6000', 'HQD Zero 2000', 'Lost Mary BM6000',
+  'Vozol Neon 20000', 'Maskking High GT 4500', 'Maskking Aroma 5000',
+  'Fizzy Bar 8000', 'Chill Bar 10000', 'Brusko Bar 8000'
+];
+PRODUCTS.forEach(p => { if (p.cat === 'disposable' && LOW_STOCK.indexOf(p.name) >= 0) p.tags.push('low'); });
+
+const CONFIG = { WA_NUMBER: '77076813498', WA_URL: 'https://wa.me/77076813498', TG_B: 'VmliZU1hbmFnZXJLWg==', TG_CHANNEL: 'https://t.me/NightStoreKZ', TG_REVIEWS: 'https://t.me/NightStoreReviews', OPEN: '00:00', CLOSE: '00:00', TZ: 'Asia/Almaty', GEO: 'Весь Казахстан' };
 function openTg(text){ window.open('https://t.me/' + atob(CONFIG.TG_B) + (text ? '?text=' + encodeURIComponent(text) : ''), '_blank', 'noopener'); }
 let orderCh = store.get('ns_ch', 'wa');
 function applyCh(){
@@ -690,8 +723,7 @@ function applyCh(){
   if (ob) ob.textContent = 'Заказать в ' + (orderCh === 'tg' ? 'Telegram' : 'WhatsApp');
 }
 const PROMOS = { 'NIGHT10': 0.10, 'BRATAN': 0.15 };
-const CITIES = ['Алматы','Астана','Шымкент','Караганда','Актобе','Тараз','Павлодар'];
-
+const CITIES = ['Алматы','Астана','Шымкент','Караганда','Актобе','Тараз','Павлодар','Усть-Каменогорск','Семей','Атырау','Костанай','Кызылорда','Петропавловск','Актау','Туркестан','Талдыкорган','Экибастуз','Рудный','Кокшетау','Конаев','Жезказган','Балхаш','Орал','Кентау'];
 const TH=25000, EX=0.10, CAP=0.25;
 const BUNDLES=[
  {id:'night',title:'Ночной набор',desc:'2 одноразки + снюс',pct:.05,items:[['Elf Bar BC 10000',1],['Waka SoPro PA10000',1],['Zyn Nicotine Pouches',1]]},
@@ -808,20 +840,9 @@ function buildShell(){
   document.getElementById('site-nav').innerHTML = `<nav class="bottom-nav"><a href="#home" data-nav="home"><span>⌂</span><b>Главная</b></a><a href="#catalog" data-nav="catalog"><span>▤</span><b>Каталог</b></a><a href="#bundles" data-nav="bundles"><span>🎁</span><b>Наборы</b></a><a href="#cart" data-nav="cart"><span>🛒</span><b>Корзина</b><i class="cart-badge nav-badge" data-cart-count>0</i></a><a href="${CONFIG.WA_URL}" target="_blank" rel="noopener" data-nav="wa"><span>✆</span><b>WhatsApp</b></a></nav><div class="fabs"><a class="fab fab-wa" href="${CONFIG.WA_URL}" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a><a class="fab fab-tg" href="#" data-tg aria-label="Telegram">✈</a></div><button id="toTop" class="to-top" aria-label="Наверх">↑</button>`;
   document.getElementById('site-footer').innerHTML = `<footer class="site-footer"><div class="container footer-grid"><div><div class="logo"><svg viewBox="0 0 100 100" width="26" height="26"><circle cx="50" cy="50" r="34" fill="#3B82F6"/><circle cx="66" cy="40" r="30" fill="#0B0F19"/></svg><span>Night Store</span></div><p class="muted small">Ночной магазин вейпов, одноразок, снюса и систем нагревания табака. Доставка 20–50 минут по всему Казахстану.</p></div><div><h4>Магазин</h4><a href="#catalog">Каталог</a><a href="#bundles">Наборы</a><a href="#cart">Корзина</a><a href="#guarantee">Гарантия и доставка</a><a href="#contacts">Контакты</a></div><div><h4>Полезное</h4><a href="#verify">Проверка оригинала</a><a href="#blog">Блог</a><a href="${CONFIG.TG_CHANNEL}" target="_blank" rel="noopener">Telegram-канал</a><a href="${CONFIG.TG_REVIEWS}" target="_blank" rel="noopener">Отзывы</a></div><div><h4>Связь</h4><a href="${CONFIG.WA_URL}" target="_blank" rel="noopener">WhatsApp</a><a href="#" data-tg>Telegram</a><span class="muted small">${CONFIG.GEO} · круглосуточно</span></div></div><div class="container footer-bottom"><p>© Night Store. Товары только для лиц старше 18 лет.</p></div></footer>`;
   
-  let savedCity = store.get('ns_city', 'Алматы');
   const cn = document.getElementById('cityName');
-  if(cn) cn.textContent = savedCity;
-  document.getElementById('cityBtn').onclick = () => {
-    openModal('<div class="sheet small" role="dialog" aria-modal="true"><button class="sheet-close" aria-label="Закрыть">✕</button><h2 class="sheet-title">Выберите город</h2><div class="quiz-opts">' + CITIES.map(c => `<button class="btn btn-ghost btn-block city-sel" data-c="${c}">${c}</button>`).join('') + '</div></div>', (wrap, close) => {
-      wrap.querySelectorAll('.city-sel').forEach(b => b.onclick = () => {
-        store.set('ns_city', b.dataset.c);
-        if(document.getElementById('cityName')) document.getElementById('cityName').textContent = b.dataset.c;
-        if(document.getElementById('orderCityInput')) document.getElementById('orderCityInput').value = b.dataset.c;
-        updatePreview();
-        close();
-      });
-    });
-  };
+  if(cn) cn.textContent = store.get('ns_city', 'Алматы');
+  document.getElementById('cityBtn').onclick = openCityPicker;
 }
 
 function openModal(contentHtml, initCb){
@@ -871,16 +892,45 @@ function openModal(contentHtml, initCb){
   return { wrap, close };
 }
 
+const PHOTOS = {
+  'Waka Mirror 4500': 'https://i.ibb.co.com/4gttJ8bp/IMG-0840.jpg',
+  'Waka Mini 3000': 'https://i.ibb.co.com/zhkmpXYk/IMG-0842.jpg',
+  'Waka Smash 6000': 'https://i.ibb.co.com/s9sLc9XN/IMG-0844.jpg',
+  'Waka SoPro DM8000': 'https://i.ibb.co.com/35w3gGNk/IMG-0846.jpg',
+  'Waka Smash 2 M8000': 'https://i.ibb.co.com/7x0k1g6s/IMG-0848.jpg',
+  'Waka SoPro DM8000i': 'https://i.ibb.co.com/7J0Q93bD/IMG-0850.jpg',
+  'Waka Z7000': 'https://i.ibb.co.com/RTzWLPvh/IMG-0852.jpg',
+  'Waka SoPro PA10000': 'https://i.ibb.co.com/SX6xX4Gd/IMG-0854.jpg',
+  'Waka PA10000 Pro': 'https://i.ibb.co.com/3mNFXbsV/IMG-0856.jpg',
+  'Waka PA 25000': 'https://i.ibb.co.com/bjqSf7pd/IMG-0858.jpg',
+  'Waka Titan 18000': 'https://i.ibb.co.com/gMrRjxqT/IMG-0860.jpg',
+  'Waka Aerovibe AE 20000': 'https://i.ibb.co.com/KzwB9gq1/IMG-0862.jpg',
+  'Waka Smash Max 30000': 'https://i.ibb.co.com/v61JJytw/IMG-0864.jpg',
+  'Waka SoPro 20000': 'https://i.ibb.co.com/Z1SMpfxc/IMG-0866.jpg',
+  'Waka 30000': 'https://i.ibb.co.com/21sw79DX/IMG-0867.jpg',
+  'Waka E.T 35000': 'https://i.ibb.co.com/f38Ps1V/IMG-0869.jpg',
+  'Waka Blast 38000': 'https://i.ibb.co.com/27FHXdVJ/IMG-0871.jpg',
+  'Waka Ultra 40000': 'https://i.ibb.co.com/WvmNrF24/IMG-0873.jpg',
+  'Waka 60000': 'https://i.ibb.co.com/Nn797WLV/IMG-0876.jpg'
+};
+function productImg(p){
+  const url = PHOTOS[p.name];
+  if (url) return '<div class="card-img"><img src="' + url + '" alt="" loading="lazy"></div>';
+  return '<div class="card-img"><div>' + esc((p.brand || '?')[0]) + '</div></div>';
+}
+
 function productCardHTML(p, listMode){
   const hit = p.tags && p.tags.indexOf('hit') >= 0;
   const isNew = p.tags && p.tags.indexOf('new') >= 0;
+  const low = p.tags && p.tags.indexOf('low') >= 0;
   const perK = p.puffs ? Math.round(p.price / p.puffs * 1000) : 0;
   const fav = (store.get('ns_fav', [])).indexOf(p.id) >= 0;
   const cmp = (store.get('ns_cmp', [])).indexOf(p.id) >= 0;
   const prices = p.old ? '<span class="old">' + money(p.old) + '</span><b class="price">' + money(p.price) + '</b>' : '<b class="price">' + money(p.price) + '</b>';
   return '<article class="card product' + (hit ? ' is-hit' : '') + (listMode ? ' list-mode' : '') + '" data-id="' + p.id + '" tabindex="0">' +
+    productImg(p) +
     '<div class="card-body"><div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;"><div style="flex:1;min-width:0;"><div class="card-brand">' + esc(p.brand) + '</div><h3 class="card-title">' + esc(p.name) + '</h3></div><div style="display:flex; gap:6px;"><button class="ic-fav' + (fav ? ' on' : '') + '" data-fav="' + p.id + '" title="Избранное" aria-label="Избранное">♥</button><button class="ic-cmp' + (cmp ? ' on' : '') + '" data-cmp="' + p.id + '" title="Сравнить" aria-label="Сравнить">⚖</button></div></div>' +
-    '<div class="badges">' + (hit ? '<span class="badge badge-hit">Хит</span>' : '') + (isNew ? '<span class="badge badge-new">Новинка</span>' : '') + (!p.stock ? '<span class="badge badge-out">Нет в наличии</span>' : '') + '</div>' +
+    '<div class="badges">' + (hit ? '<span class="badge badge-hit">Хит</span>' : '') + (isNew ? '<span class="badge badge-new">Новинка</span>' : '') + (low && p.stock ? '<span class="badge badge-low">Мало осталось</span>' : '') + (!p.stock ? '<span class="badge badge-out">Нет в наличии</span>' : '') + '</div>' +
     (p.puffs ? '<div class="card-meta">' + p.puffs.toLocaleString('ru-RU') + ' затяжек' + (perK ? ' · ' + money(perK) + '/1000' : '') + '</div>' : '') +
     (p.unit ? '<div class="card-meta">' + esc(p.unit) + '</div>' : '') +
     '<div class="card-price">' + prices + '</div>' +
@@ -1171,7 +1221,6 @@ NS.renderCartPage = function(){
       if (act === 'del') NS.removeItem(id, v);
     };
   });
-
   list.querySelectorAll('.variant-select').forEach(sel => {
     sel.onchange = function(){
       NS.updateVariant(sel.dataset.id, sel.dataset.oldv, sel.value);
@@ -1194,7 +1243,8 @@ NS.renderCartPage = function(){
     const pr = NS.getActivePromo();
     extra.innerHTML = (pr ? '<div class="ns-tag">Промокод ' + esc(pr) + ' <button id="nsPromoX" aria-label="Убрать">✕</button></div>' : '') + 
       '<div class="small muted">' + (left > 0 ? 'Добавьте ещё на <b style="color:#fff">' + money(left) + '</b> до бесплатной доставки и скидки ' + (EX*100) + '%' : 'Бесплатная доставка и скидка ' + (EX*100) + '% за заказ от ' + money(TH) + ' применены') + '</div>' + 
-      '<div class="ns-bar"><i style="width:' + Math.min(100, t.subtotal/TH*100) + '%"></i></div>';
+      '<div class="ns-bar"><i style="width:' + Math.min(100, t.subtotal/TH*100) + '%"></i></div>' +
+      '<div class="small muted" style="text-align:right;margin-bottom:8px">' + Math.min(100, Math.round(t.subtotal/TH*100)) + '%</div>';
     const px = document.getElementById('nsPromoX');
     if(px) px.onclick = () => NS.setPromo('');
   }
@@ -1512,7 +1562,7 @@ function renderCatalog(append = false){
   grid.classList.toggle('list-view', CatalogState.list);
 
   if (!items.length){
-    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><p>Ничего не найдено.</p></div>';
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><p>Ничего не найдено. Попробуйте изменить фильтры или сбросьте их.</p><button class="btn btn-primary btn-sm" onclick="resetCatalogFilters()">Сбросить фильтры</button></div>';
     document.getElementById('loadMoreWrap').hidden = true;
     return;
   }
@@ -1529,6 +1579,30 @@ function renderCatalog(append = false){
   } else {
     moreWrap.hidden = true;
   }
+}
+
+function resetCatalogFilters(){
+  CatalogState.cat = '';
+  CatalogState.q = '';
+  CatalogState.brand = '';
+  CatalogState.price = '';
+  CatalogState.puffs = '';
+  CatalogState.taste = '';
+  CatalogState.sort = 'cheap';
+  CatalogState.favOnly = false;
+  CatalogState.page = 1;
+  const el = (id) => document.getElementById(id);
+  if (el('search')) el('search').value = '';
+  if (el('brandFilter')) el('brandFilter').value = '';
+  if (el('priceFilter')) el('priceFilter').value = '';
+  if (el('puffFilter')) el('puffFilter').value = '';
+  if (el('tasteFilter')) el('tasteFilter').value = '';
+  if (el('sort')) el('sort').value = 'cheap';
+  const ft = el('favTab'); if (ft) ft.classList.remove('active');
+  document.querySelectorAll('#catTabs .chip').forEach(c => c.classList.toggle('active', c.dataset.cat === ''));
+  fillBrandsCatalog();
+  updateCatalogUrl();
+  renderCatalog();
 }
 
 const CatState = { cat:'', items:[], listMode:false, inited:false };
@@ -1585,8 +1659,16 @@ function applyCatFilters(){
   if (sv === 'new') list.sort((a, b) => ((b.tags && b.tags.indexOf('new') >= 0) ? 1 : 0) - ((a.tags && a.tags.indexOf('new') >= 0) ? 1 : 0));
   
   grid.classList.toggle('list-view', CatState.listMode);
-  if (!list.length){ grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><p>Ничего не найдено.</p></div>'; return; }
+  if (!list.length){ grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><p>Ничего не найдено. Попробуйте изменить фильтры или сбросьте их.</p><button class="btn btn-primary btn-sm" onclick="resetCatFilters()">Сбросить фильтры</button></div>'; return; }
   grid.innerHTML = list.map(p => productCardHTML(p, CatState.listMode)).join('');
+}
+
+function resetCatFilters(){
+  const el = (id) => document.getElementById(id);
+  if (el('searchCat')) el('searchCat').value = '';
+  if (el('brandFilterCat')) el('brandFilterCat').value = '';
+  if (el('sortCat')) el('sortCat').value = 'cheap';
+  applyCatFilters();
 }
 
 function updateCategoryExtras(cat){
@@ -1725,7 +1807,7 @@ function initStars(){
     const dpr = window.devicePixelRatio || 1;
     w = innerWidth; h = innerHeight;
     cv.width = w * dpr; cv.height = h * dpr;
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     stars = [];
     const n = Math.min(100, Math.floor(w / 12));
     for(let i=0;i<n;i++) stars.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.4+.3, s: Math.random()*.25+.05, a: Math.random() });
@@ -1858,6 +1940,18 @@ function renderBundles(){
   });
 }
 
+function openCityPicker(){
+  const list = CITIES.map(c => '<button class="btn btn-ghost btn-block city-sel" data-c="' + esc(c) + '">' + esc(c) + '</button>').join('');
+  openModal('<div class="sheet small" role="dialog" aria-modal="true"><button class="sheet-close" aria-label="Закрыть">✕</button><h2 class="sheet-title">Ваш город?</h2><p class="muted center small">Выберите город доставки. Цены везде одинаковые.</p><div class="quiz-opts" style="max-height:50vh;overflow-y:auto">' + list + '</div></div>', (wrap, close) => {
+    wrap.querySelectorAll('.city-sel').forEach(b => b.onclick = () => {
+      store.set('ns_city', b.dataset.c); store.set('ns_city_set', true);
+      const cn = document.getElementById('cityName'); if (cn) cn.textContent = b.dataset.c;
+      const oc = document.getElementById('orderCityInput'); if (oc) oc.value = b.dataset.c;
+      updatePreview(); close();
+    });
+  });
+}
+
 function route(){
   document.querySelectorAll('.modal-backdrop').forEach(m => {
     if (m._cleanup) m._cleanup();
@@ -1950,6 +2044,7 @@ document.addEventListener('DOMContentLoaded', function(){
     ageYes.onclick = () => {
       store.set('ns_age', true);
       if (ageGate) ageGate.remove();
+      if (!store.get('ns_city_set', false)) setTimeout(openCityPicker, 300);
       if (!document.querySelector('.modal-backdrop')) {
         document.body.classList.remove('no-scroll');
       }
